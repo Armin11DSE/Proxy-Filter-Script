@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar styles */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #2d2d2d;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #6366f1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5b5ce0;
+  }
+
+  /* Firefox scrollbar */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #6366f1 #2d2d2d;
+  }
+
+  body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  /* Selection colors */
+  ::selection {
+    background-color: #6366f1;
+    color: #ffffff;
+  }
+
+  ::-moz-selection {
+    background-color: #6366f1;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .modern-input {
+    @apply bg-surface text-text-primary border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors;
+  }
+
+  .modern-button {
+    @apply bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-accent focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50 transition-all duration-200 active:scale-95;
+  }
+
+  .modern-button-success {
+    @apply bg-success hover:bg-green-600 focus:ring-success;
+  }
+
+  .modern-button-warning {
+    @apply bg-warning hover:bg-yellow-600 focus:ring-warning;
+  }
+
+  .modern-button-secondary {
+    @apply bg-surface border border-gray-600 text-text-primary hover:bg-gray-600;
+  }
+
+  .modern-card {
+    @apply bg-surface rounded-lg shadow-lg overflow-hidden;
+  }
+
+  .modern-section {
+    @apply bg-surface rounded-lg p-6 space-y-4;
+  }
+
+  .modern-section-header {
+    @apply bg-primary text-white px-6 py-4 font-semibold text-lg;
+  }
+
+  .progress-bar {
+    @apply w-full bg-gray-700 rounded-full h-2;
+  }
+
+  .progress-bar-fill {
+    @apply bg-primary h-2 rounded-full transition-all duration-300 ease-out;
+  }
+
+  .status-indicator {
+    @apply w-3 h-3 rounded-full;
+  }
+
+  .status-active {
+    @apply bg-success animate-pulse;
+  }
+
+  .status-inactive {
+    @apply bg-error;
+  }
+
+  .notification-toast {
+    @apply bg-surface border-l-4 border-primary p-4 rounded shadow-lg transform transition-all duration-300 ease-in-out;
+  }
+
+  .tab-button {
+    @apply px-6 py-3 font-medium text-text-secondary hover:text-text-primary transition-colors duration-200 border-b-2 border-transparent hover:border-primary;
+  }
+
+  .tab-button-active {
+    @apply text-primary border-primary;
+  }
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+}
